@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["anthropic>=0.70", "pydantic>=2.7"]
+# dependencies = ["anthropic>=0.70", "pydantic>=2.7", "python-dotenv>=1.0"]
 # ///
 """Exercise 03: a structured extraction pipeline for invoices.
 
@@ -20,6 +20,7 @@ Live modes call the Claude API (needs ANTHROPIC_API_KEY).
 """
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import date
@@ -217,7 +218,15 @@ def selftest():
           "tool_choice by model, batch requests by custom_id, failed-id resubmission")
 
 
+def require_api_key():
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key, or run with --selftest.", file=sys.stderr)
+        sys.exit(2)
+
+
 if __name__ == "__main__":
+    from dotenv import load_dotenv
+    load_dotenv()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("files", nargs="*", type=Path)
     p.add_argument("--model", default="claude-sonnet-5-5")
@@ -230,6 +239,7 @@ if __name__ == "__main__":
         sys.exit()
     if not (a.files or a.results):
         sys.exit(p.format_usage())
+    require_api_key()
     import anthropic
     client = anthropic.Anthropic()
     if a.results:

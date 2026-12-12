@@ -41,6 +41,8 @@ For each requirement, name the file path and the key setting. Then compare with 
 
 A personal variant of a team skill goes in `~/.claude/skills/` under a different name, so it never shadows the team's version.
 
+The sample's `.claude/settings.json` holds what must be enforced, not advised: the two `deny` rules, `"Edit(/migrations/**)"` and `"Edit(/generated/**)"`, are prohibitions, and a `PostToolUse` hook on `Edit|Write` runs the formatter after every edit. `CLAUDE.md` stays for preferences.
+
 Task statements: 3.1, 3.2, 3.3, 2.4
 
 ### Rules with globs versus directory CLAUDE.md

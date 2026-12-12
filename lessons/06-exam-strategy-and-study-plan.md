@@ -27,11 +27,6 @@ Flag any item that passes 3 minutes, choose your best answer, and move on. Come 
 
 Watch for qualifiers. "Most effective first step" favors the cheap, high-leverage fix. "Guaranteed" or "must always" favors code over prompts.
 
-### Multiple-response items
-*Treat each option as its own true/false question.*
-
-Multiple-response items state how many responses to select. Judge each option on its own as true or false for the scenario, then select exactly the stated number. Assume all-or-nothing scoring and give no partial credit to yourself in practice.
-
 ## Read the trigger, not the options
 
 ### Cue → answer table
@@ -129,7 +124,7 @@ Cloud provider configuration is out of scope for the exam.
 ### Official exam resources
 *The exam guide is the authoritative reference.*
 
-- [Claude Certified Architect – Foundations Exam Guide v1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf)
+- [Claude Certified Architect – Foundations Exam Guide v1.2 (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf)
 - [Partner Academy: Earn your Claude certification](https://anthropic-partners.skilljar.com/page/partner-certifications)
 - [Partner Academy: Foundations prep courses](https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses)
 - [Partner Academy: Certification FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications)

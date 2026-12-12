@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["anthropic>=0.70"]
+# dependencies = ["anthropic>=0.70", "python-dotenv>=1.0"]
 # ///
 """Exercise 01: a customer support agent with an agentic loop, structured errors, and hook-style gates.
 
@@ -20,6 +20,7 @@ The live mode calls the Claude API (needs ANTHROPIC_API_KEY). Tools run against 
 """
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from types import SimpleNamespace
@@ -266,7 +267,15 @@ def selftest():
           "timestamp normalization, ambiguous-match handling")
 
 
+def require_api_key():
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key, or run with --selftest.", file=sys.stderr)
+        sys.exit(2)
+
+
 if __name__ == "__main__":
+    from dotenv import load_dotenv
+    load_dotenv()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("message", nargs="?", help="customer message for live mode")
     p.add_argument("--model", default="claude-sonnet-5-5")
@@ -275,6 +284,7 @@ if __name__ == "__main__":
     if a.selftest:
         selftest()
     elif a.message:
+        require_api_key()
         import anthropic
         answer, history = run_agent(anthropic.Anthropic(), a.message, a.model)
         print(answer)

@@ -38,7 +38,7 @@ Values come from Section 3 "Exam Details at a Glance" of G10 and G11 (identical)
 | Guide version | v1.1, "Effective November 2026". Document control: 0.1 Initial draft Feb 2026 · 0.2 Draft revision Jun 2026 · 1.0 Formatting and layout updates Jul 2026 · 1.1 Registration, identification, and support updates Nov 2026 | [source: G11 §18] |
 | Launch | "Claude Certified Architect, Foundations, available today for partners" (2026-03-12, with the Claude Partner Network) | [source: https://www.anthropic.com/news/claude-partner-network] |
 | Number of items | 60 | [source: G10 §3] |
-| Item format | "Multiple-choice and multiple-response items; each item states how many responses to select". FAQ: "multiple choice and scenario-based multiple response questions" | [source: G10 §3] [source: https://anthropic-partners.skilljar.com/page/faq-certifications] |
+| Item format | "Multiple-choice and multiple-response items; each item states how many responses to select". FAQ: "multiple choice and scenario-based multiple response questions". **v1.2 (December 2026) note: "Scenario-based multiple-choice items" only; see `05-exam-guide-v1.2.md`.** | [source: G10 §3] [source: https://anthropic-partners.skilljar.com/page/faq-certifications] |
 | Exam structure | "4 scenarios drawn from a bank of 6" | [source: G10 §3, §5] |
 | Time limit | 120 minutes. FAQ: "Plan for about 135 minutes of total seat time, which includes check-in, instructions, and a brief post-exam survey." | [source: G10 §3] [source: https://anthropic-partners.skilljar.com/page/faq-certifications] |
 | Delivery | "Proctored: online proctored and/or test center, per program policy". Pearson VUE: OnVUE online or a Pearson test center | [source: G10 §3] [source: https://anthropic-partners.skilljar.com/page/faq-certifications] |
@@ -248,5 +248,5 @@ Topics CCAR-F lists as out of scope (prompt caching details, embeddings and vect
 - Teach the v1.1 guide. Its exam content equals v1.0, so v1.0-based material stays valid, but link v1.1 and use the 1 h / 48 h reschedule rule.
 - Weight study time by the blueprint: D1 alone is 27%.
 - Write original practice items. The guide's 12 samples are public; the live exam and the retired practice test are confidential.
-- Include multiple-response items in practice, because v1.0+ allows them and none of the public samples show one.
+- Include multiple-response items in practice, because v1.0+ allows them and none of the public samples show one. **v1.2 note: superseded; v1.2 is multiple choice only, see `05-exam-guide-v1.2.md`.**
 - Flag docs drift (see `02-anthropic-docs-and-courses.md`) without changing the exam answer.

@@ -34,6 +34,43 @@ Use `/memory` to see which memory files Claude Code loaded in the current sessio
 
 Task statements: 3.1
 
+### Preference, prohibition, or must-run?
+*CLAUDE.md advises. Settings permission rules and hooks enforce.*
+
+CLAUDE.md shapes what Claude tries to do. It does not stop anything. Claude Code itself enforces permission rules in a settings file and hooks. Pick the mechanism by the kind of requirement.
+
+| Requirement | Mechanism | Enforced? | Example |
+|---|---|---|---|
+| A preference | CLAUDE.md instruction | No, advisory | "Prefer small functions and descriptive names" |
+| A prohibition | Permission `deny` rule in a settings file | Yes | Never edit files in `migrations/` |
+| An action that must run every time | Hook | Yes | Run the formatter after every file edit |
+
+A prohibition as a deny rule in `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": ["Edit(/migrations/**)"]
+  }
+}
+```
+
+A must-run action as a `PostToolUse` hook in the same file:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "npm run format"}]}
+    ]
+  }
+}
+```
+
+The trap writes a prohibition or a must-run step into CLAUDE.md. Claude will usually follow it, but nothing guarantees it. When the stem says "never" or "every time", the answer is a settings rule or a hook.
+
+Task statements: 3.1
+
 ### Keep CLAUDE.md modular with @import and .claude/rules/
 *Import only the standards each package needs. Split a monolith into topic files.*
 
@@ -212,6 +249,10 @@ claude -p "Review this PR for security issues. Report only new or unaddressed fi
 | Re-run after new commits without duplicate comments | Include prior findings in context. Ask for only new or still-unaddressed issues |
 | Generated tests repeat existing coverage | Provide the existing test files in context |
 | Low-value generated tests | Document valuable test criteria and available fixtures in CLAUDE.md |
+| A run that could loop or spend without bound | `--max-turns` caps the agentic turns. `--max-budget-usd` caps the spend. Claude Code itself stops the run |
+| Extra rules for one pipeline step | `--append-system-prompt` adds text to the default system prompt |
+| A run that needs a different identity entirely | `--system-prompt` replaces the whole default system prompt |
+| Tune what automated code review flags and skips | `REVIEW.md` at the repo root: instructions for code review only |
 
 A minimal schema for review findings:
 
@@ -240,6 +281,21 @@ A minimal schema for review findings:
 
 **Session context isolation.** The session that generated code keeps the reasoning that produced it. It is less likely to question its own decisions. Run the review in a separate, independent Claude instance.
 
+**Cap every unattended run.** A pipeline run has no one watching it. Set turn and budget limits so Claude Code stops a run that would otherwise iterate or spend without bound:
+
+```bash
+claude -p "Fix the failing tests in this branch." \
+  --max-turns 10 \
+  --max-budget-usd 5.00 \
+  --append-system-prompt "Change only test files and the code under test."
+```
+
+**Append or replace the system prompt.** `--append-system-prompt` keeps Claude Code's default system prompt and adds your rules. That is the usual choice in CI. `--system-prompt` replaces the default prompt entirely, so the run loses Claude Code's built-in tool guidance and coding conventions. Use it only when the run needs a different identity than a coding assistant.
+
+**`REVIEW.md` for review-only rules.** CLAUDE.md applies to every task, reviews included. `REVIEW.md` at the repository root applies to code review alone. Use it to say what review should flag, at what severity, and what to skip, such as generated files or style issues your linter already checks.
+
+Docs note: both caps work in print mode (`-p`) only. `--max-budget-usd` checks a client-side cost estimate, and spend can pass the cap, so leave headroom. Anthropic's managed Code Review reads `REVIEW.md` from the default branch, not from the pull request.
+
 `CLAUDE_HEADLESS=true`, `--batch`, and redirecting stdin from `/dev/null` are distractors. The first two do not exist. The third is a Unix workaround that does not address Claude Code's command syntax.
 
 Task statements: 3.6
@@ -263,6 +319,9 @@ Task statements: 3.6
 ### A new hire's Claude Code sessions ignore the team's naming conventions. Everyone else's sessions follow them. What is the likely cause and fix?
 The conventions live in someone's user-level `~/.claude/CLAUDE.md`. Move them to the project CLAUDE.md and commit it. Use `/memory` to confirm which files load.
 
+### The team must never let Claude edit `migrations/`, and the formatter must run after every edit. Both rules sit in CLAUDE.md, and both are sometimes skipped. What do you change?
+CLAUDE.md is advisory. Put the prohibition in a permission `deny` rule in `.claude/settings.json`, such as `Edit(/migrations/**)`. Run the formatter from a `PostToolUse` hook. Claude Code enforces both. Keep CLAUDE.md for preferences.
+
 ### Storybook stories live next to components in 30 folders. Where do story conventions go?
 A file in `.claude/rules/` with frontmatter `paths: ["**/*.stories.tsx"]`. It loads only when Claude edits a matching file, in any folder.
 
@@ -280,6 +339,9 @@ Claude Code is waiting for interactive input. Add `-p` so it prints the result a
 
 ### After a new commit, the automated review reposts the same five comments. What do you change?
 Include the prior findings in the review context and instruct Claude to report only new or still-unaddressed issues.
+
+### A nightly CI job runs `claude -p` to fix flaky tests. One night it ran for hours and ran up a large bill. The team also wants automated review to stop commenting on generated files. What do you add?
+`--max-turns` and `--max-budget-usd` on the `claude -p` call, so Claude Code itself stops the run. Put the review skip rule in `REVIEW.md` at the repo root, which holds instructions for code review only.
 
 ### Two bugs in a migration script interact: fixing the date parsing changes which rows hit the null handler. One message or two?
 One detailed message covering both. Interacting issues need to be fixed together. Independent issues can go one at a time.

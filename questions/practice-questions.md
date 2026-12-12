@@ -6,7 +6,6 @@ Sixty original, scenario-based questions in the style of the Claude Certified Ar
 
 - **Timed run:** 60 questions in 120 minutes (2 minutes each, the real exam's pace). Open an answer only after you commit.
 - **Interactive:** open `quiz.html` (or the Practice tab of `../study-guide.html`) for click-to-check practice with a score tracker and domain filter.
-- **Multiple-response items** say "Choose TWO". Score them all-or-nothing.
 - **Review every miss.** Write down which distractor pattern caught you (Lesson 06).
 
 | Domain | Weight | Questions |
@@ -54,23 +53,22 @@ Your support agent's loop sends a request, runs any requested tools, and exits a
 
 *Scenario: Developer Productivity with Claude*
 
-You review a teammate's agent loop for a codebase-exploration tool. The loop stops when the latest assistant text contains the phrase "TASK COMPLETE". To save tokens, each tool result is sent as a fresh user message, and earlier messages are dropped. The agent repeats searches and sometimes never stops. Which two changes should you make? (Choose TWO.)
+You review a teammate's agent loop for a codebase-exploration tool. The loop stops when the latest assistant text contains the phrase "TASK COMPLETE". To save tokens, each tool result is sent as a fresh user message, and earlier messages are dropped. The agent repeats searches and sometimes never stops. Which change makes the loop stop reliably?
 
 - A. Ask the model to output a JSON field {"done": true} in every turn and parse that field to decide when the loop should stop.
 - B. End the loop when stop_reason is "end_turn" instead of searching the text for "TASK COMPLETE".
-- C. Replace the loop with a fixed sequence of Grep, Read, and Write calls defined in code.
-- D. Append the assistant's tool_use turn and the matching tool_result blocks to the messages list before the next request.
-- E. Lower the temperature so the model writes "TASK COMPLETE" more consistently.
+- C. Stop the loop after a fixed cap of five iterations, whatever the model is doing at that point.
+- D. Lower the temperature so the model writes "TASK COMPLETE" more consistently.
 
 <details><summary>Answer</summary>
 
-**Answer: B, D**
+**Answer: B**
 
-**Why B, D wins:** stop_reason is the loop's termination signal, so parsing natural language for a stop phrase is unnecessary and fragile. The model can reason about its next action only if the conversation history, including its own tool_use turns and the tool results, goes back with every request. Dropping history causes the repeated searches.
+**Why B wins:** stop_reason is the loop's termination signal, so parsing natural language for a stop phrase is unnecessary and fragile. Continue while stop_reason is "tool_use" and stop on "end_turn". Separately, the dropped history explains the repeated searches: append the assistant's tool_use turn and the matching tool_result blocks before the next request.
 
 - **A fails:** This still parses model-written text to decide termination. stop_reason already carries that signal.
-- **C fails:** A pre-configured tool sequence removes model-driven decisions, and exploration tasks vary too much for one fixed path.
-- **E fails:** Wrong lever. A lower temperature does not make a natural-language stop phrase a reliable control signal.
+- **C fails:** An arbitrary iteration cap as the primary stopping mechanism cuts off unfinished work and ignores the signal the API already gives. A cap is a safety net, not the stop condition.
+- **D fails:** Wrong lever. A lower temperature does not make a natural-language stop phrase a reliable control signal.
 
 *Task statement:* 1.1 Design and implement agentic loops for autonomous task execution
 
@@ -205,23 +203,22 @@ Your coordinator delegates four subtopics to search subagents. Logs show it emit
 
 *Scenario: Multi-Agent Research System*
 
-You are writing the Task prompt the coordinator sends to the synthesis subagent. You want the final report to keep source attribution and to let the subagent adapt to what the findings contain. Which two choices support that? (Choose TWO.)
+You are writing the Task prompt the coordinator sends to the synthesis subagent. You want the final report to keep source attribution and to let the subagent adapt to what the findings contain. Which choice best supports that?
 
 - A. Pass findings as structured records that keep each claim apart from its metadata: URL, document, page, date.
 - B. Pass only the coordinator's own one-paragraph summary of the research so the synthesis prompt stays short and cheap to run.
-- C. State the research goal and quality criteria (every claim cited, conflicts flagged) instead of a step-by-step procedure.
-- D. Tell the synthesis agent to recall the earlier findings from the memory that subagents share between invocations.
-- E. Dictate the order of paragraphs and the exact sentence to write for each finding.
+- C. Tell the synthesis agent to recall the earlier findings from the memory that subagents share between invocations.
+- D. Dictate the order of paragraphs and the exact sentence to write for each finding.
 
 <details><summary>Answer</summary>
 
-**Answer: A, C**
+**Answer: A**
 
-**Why A, C wins:** Structured records keep content and metadata apart, so attribution survives synthesis. Goals and quality criteria let the subagent adapt to the material, while procedural scripts make it rigid.
+**Why A wins:** Structured records keep each claim apart from its metadata, so attribution survives synthesis. Passing data, not a procedure, also leaves the subagent free to adapt: state the goal and quality criteria rather than step-by-step instructions.
 
 - **B fails:** Lossy shortcut. A summary drops the claim-to-source mappings the report needs.
-- **D fails:** Invented feature. Subagents do not share memory between invocations. Context must be in the prompt.
-- **E fails:** Step-by-step procedures remove the subagent's ability to adapt to what the findings contain.
+- **C fails:** Invented feature. Subagents do not share memory between invocations. Context must be in the prompt.
+- **D fails:** Step-by-step procedures remove the subagent's ability to adapt to what the findings contain.
 
 *Task statement:* 1.3 Configure subagent invocation, context passing, and spawning
 
@@ -535,23 +532,22 @@ process_refund returns {"isError": true, "content": "Operation failed"} for ever
 
 *Scenario: Multi-Agent Research System*
 
-You are designing responses for search_archive, an MCP tool used by the research search subagent. Which two responses are designed correctly? (Choose TWO.)
+You are designing responses for search_archive, an MCP tool used by the research search subagent. Which response is designed correctly?
 
 - A. A query with no matching documents returns isError true and the message "No results found for this query".
-- B. A permission failure returns the same generic "Operation failed" message that every other failure returns.
-- C. A timeout returns isError true, errorCategory "transient", isRetryable true, and the attempted query.
-- D. A malformed date filter returns isError false with an empty result list, so the search appears to have worked.
-- E. A query with no matching documents returns a successful result with an empty list and the query that was run.
+- B. A timeout returns isError true, errorCategory "transient", isRetryable true, and the attempted query.
+- C. A malformed date filter returns isError false with an empty result list, so the search appears to have worked.
+- D. A permission failure returns isError true, errorCategory "transient", and isRetryable true.
 
 <details><summary>Answer</summary>
 
-**Answer: C, E**
+**Answer: B**
 
-**Why C, E wins:** A timeout is an access failure the agent may retry, so it is flagged as a transient, retryable error with context. An empty result from a valid query is a successful answer, and it must stay distinct from a failure.
+**Why B wins:** A timeout is an access failure the agent may retry, so it is flagged as a transient, retryable error with the attempted query as context. Keep a valid empty result distinct from it: a query with no matches is a successful answer with an empty list, not an error.
 
 - **A fails:** A valid empty result is not an error. Flagging it invites pointless retries.
-- **B fails:** Uniform messages hide whether the agent should retry, ask for access, or give up.
-- **D fails:** Hide or kill the error. A validation error disguised as "no results" hides a fixable input mistake.
+- **C fails:** Hide or kill the error. A validation error disguised as "no results" hides a fixable input mistake.
+- **D fails:** Wrong category. A permission failure will not clear on retry. Mark it as a non-retryable permission error so the agent can report or escalate it.
 
 *Task statement:* 2.2 Implement structured error responses for MCP tools
 
@@ -636,23 +632,22 @@ Your team wants the GitHub MCP server available to every developer who clones th
 
 *Scenario: Developer Productivity with Claude*
 
-Your team's MCP server offers a symbol-aware code search across all company repositories. The agent keeps using the built-in Grep for cross-repository questions. It also makes many exploratory calls just to find out which database schemas exist. Which two changes help most? (Choose TWO.)
+Your team's MCP server offers a symbol-aware code search across all company repositories. The agent keeps using the built-in Grep for cross-repository questions. It also makes many exploratory calls just to find out which database schemas exist. Which change makes the agent use the MCP search for cross-repository questions?
 
 - A. Remove Grep from the agent's built-in tools so it has no choice but to use the MCP server for every search.
 - B. Expand the MCP tool's description to say what it searches and returns, so the agent prefers it across repos.
-- C. Build a second custom MCP server that wraps the built-in Grep tool under a more descriptive name and description.
-- D. Expose the schema catalog as an MCP resource so the agent can see available schemas without exploratory calls.
-- E. Move the MCP server from the project .mcp.json to ~/.claude.json so its tools load before the built-in tools.
+- C. Rename the MCP tool to grep_all_repos so its name matches the built-in tool the agent already prefers.
+- D. Move the MCP server from the project .mcp.json to ~/.claude.json so its tools load before the built-in tools.
 
 <details><summary>Answer</summary>
 
-**Answer: B, D**
+**Answer: B**
 
-**Why B, D wins:** Detailed MCP tool descriptions stop the agent from defaulting to built-in tools when the MCP tool is more capable. MCP resources expose content catalogs so the agent can see what data exists without exploring.
+**Why B wins:** Detailed MCP tool descriptions stop the agent from defaulting to built-in tools when the MCP tool is more capable. Separately, exposing the schema catalog as an MCP resource lets the agent see which schemas exist without exploratory calls.
 
 - **A fails:** Grep is still the right tool for local content search. Removing it over-corrects.
-- **C fails:** Over-engineering. A wrapper duplicates Grep and does nothing for the cross-repository search.
-- **E fails:** Invented feature. Tools from all servers are discovered together at connection time, and user scope would stop sharing it with the team.
+- **C fails:** A name that mimics a built-in tool blurs the boundary between the two. The agent still needs a description that says what the tool searches and returns.
+- **D fails:** Invented feature. Tools from all servers are discovered together at connection time, and user scope would stop sharing it with the team.
 
 *Task statement:* 2.4 Integrate MCP servers into Claude Code and agent workflows
 
@@ -791,19 +786,18 @@ Your team's /map-codebase skill reads dozens of files and prints a long dependen
 
 *Scenario: Developer Productivity with Claude*
 
-You are writing a project skill, /scaffold-endpoint, that generates boilerplate files for a new API endpoint. It must not run shell commands or delete files. Developers often invoke it without naming the endpoint. Which TWO SKILL.md frontmatter settings address these needs? (Choose TWO.)
+You are writing a project skill, /scaffold-endpoint, that generates boilerplate files for a new API endpoint. It must not run shell commands or delete files. Developers often invoke it without naming the endpoint. Which SKILL.md frontmatter setting keeps the skill from running shell commands or deleting files?
 
 - A. context: fork, so the skill's sub-agent has no access to the Bash tool.
 - B. allowed-tools limited to the file read and write tools the skill needs.
 - C. confirm-destructive: true, so Claude Code asks before any Bash call.
 - D. A sentence in the skill body that says "Never run shell commands."
-- E. argument-hint describing the endpoint name the developer should pass.
 
 <details><summary>Answer</summary>
 
-**Answer: B, E**
+**Answer: B**
 
-**Why B, E wins:** allowed-tools restricts which tools the skill can use while it runs, which blocks shell and destructive operations. argument-hint prompts developers for the required parameter when they invoke the skill without arguments.
+**Why B wins:** allowed-tools restricts which tools the skill can use while it runs, which blocks shell and destructive operations. For the second need, argument-hint prompts developers for the endpoint name when they invoke the skill without arguments.
 
 - **A fails:** context: fork isolates context. It does not restrict which tools the skill can call.
 - **C fails:** Invented feature. SKILL.md has no such field.
@@ -1196,23 +1190,22 @@ Your extraction uses tool use with a strict JSON schema, and syntax errors no lo
 
 *Scenario: Structured Data Extraction*
 
-Your validation-retry loop sends the document, the failed extraction, and the specific validation error back to Claude. Which TWO failures is such a retry likely to fix? (Choose TWO.)
+Your validation-retry loop sends the document, the failed extraction, and the specific validation error back to Claude. Which failure is such a retry likely to fix?
 
 - A. invoice_date came back as "March 3rd, 2026" and the schema requires YYYY-MM-DD.
 - B. contract_value appears only in a master agreement that was not part of the request.
-- C. tax_id fails validation because the scanned page that contains it was never sent.
-- D. The shipping address was placed in billing_address while shipping_address was left empty.
-- E. approver_name is null because the invoice has no signature block at all.
+- C. Every extracted value matches the invoice, but the printed total does not equal the sum of its line items.
+- D. approver_name is null because the invoice has no signature block at all.
 
 <details><summary>Answer</summary>
 
-**Answer: A, D**
+**Answer: A**
 
-**Why A, D wins:** Retries with error feedback fix format mismatches and structural errors, such as a wrong date format or a value in the wrong field. The information is present, so the model can correct it.
+**Why A wins:** Retries with error feedback fix format mismatches and structural errors, such as a wrong date format or a value placed in the wrong field. The information is present, so the model can correct it.
 
 - **B fails:** The information is absent from the source. No retry can extract it.
-- **C fails:** The page was never provided. Fix the input, not the prompt.
-- **E fails:** Null is the correct answer when the document has no signature block.
+- **C fails:** The extraction is faithful and the source itself is inconsistent, so a retry has nothing to correct. Flag the conflict (for example with a conflict_detected field) for review.
+- **D fails:** Null is the correct answer when the document has no signature block.
 
 *Task statement:* 4.4 Implement validation, retry, and feedback loops for extraction quality
 
@@ -1401,23 +1394,22 @@ A customer writes: "I don't want to talk to a bot. Get me a human now." The requ
 
 *Scenario: Customer Support Resolution Agent*
 
-Which TWO situations should cause your support agent to escalate to a human? (Choose TWO.)
+Which situation should cause your support agent to escalate to a human?
 
 - A. The customer wants a competitor price match, and policy covers only price adjustments on your own site.
 - B. The customer is annoyed about a late delivery, and the agent can issue the standard delay credit.
-- C. The agent has tried three approaches to unlock the account and cannot make further progress.
-- D. get_customer returns two accounts that both match the name the customer gave.
-- E. The agent rates its own confidence at 4 out of 10 while handling a routine return.
+- C. get_customer returns two accounts that both match the name the customer gave.
+- D. The agent rates its own confidence at 4 out of 10 while handling a routine return.
 
 <details><summary>Answer</summary>
 
-**Answer: A, C**
+**Answer: A**
 
-**Why A, C wins:** Policy gaps and inability to make progress are escalation triggers. When policy is silent on the specific request, a human decides the exception.
+**Why A wins:** A policy gap is an escalation trigger. When policy is silent on the specific request, a human decides the exception. The other trigger is an agent that cannot make meaningful progress.
 
 - **B fails:** Within the agent's capability. Acknowledge the frustration and resolve it.
-- **D fails:** Multiple matches call for asking the customer for another identifier, not escalation.
-- **E fails:** Unreliable proxy. Self-reported confidence does not track case complexity.
+- **C fails:** Multiple matches call for asking the customer for another identifier, not escalation.
+- **D fails:** Unreliable proxy. Self-reported confidence does not track case complexity.
 
 *Task statement:* 5.2 Design effective escalation and ambiguity resolution patterns
 
@@ -1502,23 +1494,22 @@ Your multi-agent research run crashes after four of six subagents finish. Restar
 
 *Scenario: Structured Data Extraction*
 
-Your extraction pipeline reports 97% overall accuracy, and leadership wants to stop human review of high-confidence extractions. Which TWO steps should come first? (Choose TWO.)
+Your extraction pipeline reports 97% overall accuracy, and leadership wants to stop human review of high-confidence extractions. Which step should come first?
 
 - A. Stop review for any extraction the model rates above 0.9, since overall accuracy is high.
 - B. Measure accuracy by document type and by field to confirm every segment performs well.
 - C. Move to a more capable model until accuracy reaches 99% before changing the review process.
-- D. Set up stratified random sampling of high-confidence extractions to track ongoing error rates.
-- E. Replace field-level confidence with one document-level score to simplify review routing.
+- D. Check 50 randomly chosen high-confidence extractions once, and stop review if all of them are correct.
 
 <details><summary>Answer</summary>
 
-**Answer: B, D**
+**Answer: B**
 
-**Why B, D wins:** A 97% aggregate can hide poor accuracy on specific document types or fields. Segment-level analysis checks that first, and stratified sampling keeps measuring error rates and catches novel errors after review is reduced.
+**Why B wins:** A 97% aggregate can hide poor accuracy on specific document types or fields. Segment-level analysis checks that first. If review is then reduced, stratified random sampling of high-confidence extractions keeps measuring error rates and catches novel errors.
 
 - **A fails:** Acts on the aggregate and on uncalibrated confidence, the two things that can mislead you.
 - **C fails:** Bigger model. A higher aggregate can still hide a weak segment.
-- **E fails:** Loses the field-level signal that routes reviewer attention.
+- **D fails:** A one-off random sample is too small to expose a weak segment, and it stops measuring after the switch. Use ongoing stratified sampling instead.
 
 *Task statement:* 5.5 Design human review workflows and confidence calibration
 

@@ -51,6 +51,12 @@ Tool results accumulate in context and consume tokens out of proportion to their
 | Lost in the middle: models process the start and end of long inputs reliably and may omit the middle | Put a key findings summary at the beginning; organize details under explicit section headers |
 | Downstream agent has a small context budget | Change the upstream agent to return structured data (key facts, citations, relevance scores) instead of verbose content and reasoning chains |
 | Synthesis lacks context about each finding | Require subagents to include metadata: dates, source locations, methodological context |
+| Conversation history and retrieved results keep growing | Sliding window: keep only the most recent turns and results in full, and drop or summarize older ones |
+| Many tools on one agent | Tool definitions consume context in every request. Give each agent only the tools its role needs |
+
+A sliding window bounds context, but it drops old turns on purpose. Keep the case facts block outside the window, so amounts, dates, and promises survive when the turns that stated them slide out.
+
+Tool definitions are part of every request, whether or not the agent calls them. That is one more reason for fewer, sharper tools per agent (Lesson 02), on top of better tool selection.
 
 Task statements: 5.1
 
@@ -206,6 +212,9 @@ Task statements: 5.6
 
 ### After 30 turns the support agent forgets the refund amount it promised. What structure fixes this?
 A persistent case facts block with amounts, dates, order numbers, and statuses, included in every prompt outside the summarized history.
+
+### A research agent's context fills with old search results and turns, and it has 25 tools. Which two context fixes apply, and what must stay outside the first one?
+A sliding window over the history and retrieved results, and fewer tools, because tool definitions consume context in every request. Keep the case facts block outside the window so key facts are never dropped.
 
 ### A customer writes "I want to talk to a person" in the first message. The issue looks simple. What does the agent do?
 Escalate immediately without investigating first.

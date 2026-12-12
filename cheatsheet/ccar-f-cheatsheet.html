@@ -152,11 +152,11 @@
     <div class="kicker">Exam summary · Exam code CCAR-F</div>
     <h1>Claude Certified Architect – Foundations: Exam Cheatsheet</h1>
   </div>
-  <div class="sub">Companion to the O'Reilly exam-prep course. Exam facts follow the official Exam Guide v1.1 (November 2026). Platform facts checked against Anthropic docs, October 2026.</div>
+  <div class="sub">Companion to the O'Reilly exam-prep course. Exam facts follow the official Exam Guide v1.2 (December 2026). Platform facts checked against Anthropic docs, October 2026.</div>
 </header>
 
 <div class="glance">
-  <div class="tile"><div class="big">60 <small>items</small></div><div class="cap">Multiple-choice and multiple-response. Each item states how many to pick.</div></div>
+  <div class="tile"><div class="big">60 <small>items</small></div><div class="cap">Scenario-based multiple choice. One answer per item.</div></div>
   <div class="tile"><div class="big">120 <small>min</small></div><div class="cap">2 min per item. 4 scenarios drawn from a bank of 6.</div></div>
   <div class="tile"><div class="big">720 <small>/ 1,000</small></div><div class="cap">Scaled cut score on 100–1,000. Not 72% raw.</div></div>
   <div class="tile"><div class="big">$125 <small>USD</small></div><div class="cap">Per attempt. Partner-tier discounts may apply at checkout.</div></div>
@@ -375,6 +375,7 @@
       <tr><td>Personal command / skill</td><td><code>~/.claude/commands/</code> · <code>~/.claude/skills/</code> (new name)</td></tr>
     </tbody></table>
     <p class="small" style="margin-top:2px">Teammate missing rules → they're in user-level config. Check loaded files with <code>/memory</code>.</p>
+    <p class="small" style="margin-top:2px"><b class="acc">Enforce (3.1):</b> preference → CLAUDE.md (advisory) · prohibition → settings <code>deny</code> rule · must run every time → hook.</p>
   </div>
   <div class="card">
     <h4>Rules and skills frontmatter (3.2, 3.3)</h4>
@@ -403,7 +404,7 @@ argument-hint: [module-path]
   </div>
   <div class="card">
     <h4>CI/CD (3.6)</h4>
-    <ul><li><code>claude -p "…"</code> (<code>--print</code>) → no hang</li><li><code>--output-format json --json-schema …</code> → PR comments</li><li>Re-runs: pass prior findings, report only new/unaddressed</li><li>Give existing tests; put standards + fixtures in CLAUDE.md</li><li>Independent reviewer instance, not the author session</li></ul>
+    <ul><li><code>claude -p "…"</code> (<code>--print</code>) → no hang</li><li><code>--output-format json --json-schema</code> → PR comments</li><li><code>--max-turns</code> · <code>--max-budget-usd</code> cap the run</li><li><code>--append-system-prompt</code> adds · <code>--system-prompt</code> replaces</li><li><code>REVIEW.md</code> review-only · CLAUDE.md standards</li><li>Re-runs: prior findings + tests → only new</li></ul>
   </div>
 </div>
 </section>
@@ -462,7 +463,7 @@ argument-hint: [module-path]
 <div class="row r3">
   <div class="card">
     <h4>Keep the facts (5.1)</h4>
-    <ul><li>Summaries blur amounts, dates, %, promises → persistent <b>case facts</b> block outside history</li><li>Trim tool output (5 of 40 order fields)</li><li>Lost in the middle → key findings first, section headers</li><li>Upstream agents return structured facts, not reasoning chains</li></ul>
+    <ul><li>Summaries blur amounts, dates, %, promises → persistent <b>case facts</b> block outside history</li><li>Trim tool output (5 of 40 order fields)</li><li>Lost in the middle → key findings first, section headers</li><li>Upstream agents return structured facts, not reasoning chains</li><li>Growing history and retrieved results → <b>sliding window</b>; tool definitions cost context too</li></ul>
   </div>
   <div class="card">
     <h4>Escalate when (5.2)</h4>
@@ -511,7 +512,7 @@ argument-hint: [module-path]
       <tr><td>"two sources disagree"</td><td>Keep both, attribute, annotate</td></tr>
     </tbody></table>
   </div>
-  <div class="card key"><h4>Process</h4><ol class="rules"><li>Read the last sentence first</li><li>Find the trigger or constraint in the stem</li><li>Predict the answer, then read options</li><li>Label each wrong option with a pattern</li><li>"First step" / "most effective" → proportionate fix at the root cause</li><li>Pace: item 20 @ 40 min, 40 @ 80, 60 @ 120</li><li>Flag anything over 3 min; never leave blanks</li><li>Multiple-response: judge each option true/false; assume all-or-nothing</li></ol></div>
+  <div class="card key"><h4>Process</h4><ol class="rules"><li>Read the last sentence first</li><li>Find the trigger or constraint in the stem</li><li>Predict the answer, then read options</li><li>Label each wrong option with a pattern</li><li>"First step" / "most effective" → proportionate fix at the root cause</li><li>Pace: item 20 @ 40 min, 40 @ 80, 60 @ 120</li><li>Flag anything over 3 min; never leave blanks</li></ol></div>
 </div>
 
 <div class="row r2">
@@ -543,7 +544,7 @@ argument-hint: [module-path]
 <div class="card plain">
   <h4>Official prep and resources</h4>
   <ul class="links">
-    <li><b>CCAR-F Exam Guide v1.1</b> (PDF, Partner Academy)<br><span>anthropic-partners.skilljar.com/page/partner-certifications</span></li>
+    <li><b>CCAR-F Exam Guide v1.2</b> (December 2026, PDF, Partner Academy)<br><span>anthropic-partners.skilljar.com/page/partner-certifications</span></li>
     <li><b>Foundations prep courses</b> (free)<br><span>Building with the Claude API · Intro to MCP · Claude Code in Action · AI Fluency · Claude 101</span></li>
     <li><b>Certification FAQ and policies</b><br><span>anthropic-partners.skilljar.com/page/faq-certifications</span></li>
     <li><b>Agent SDK docs</b><br><span>code.claude.com/docs/en/agent-sdk/overview</span></li>

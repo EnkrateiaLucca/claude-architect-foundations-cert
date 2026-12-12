@@ -143,7 +143,7 @@
 
     /* Numbered list / takeaways */
     .takeaways ol { list-style: none; padding-left: 0; margin-top: 0.5em; }
-    .takeaways li { display: flex; align-items: flex-start; margin-bottom: 0.55em; }
+    .takeaways li { display: flex; align-items: flex-start; margin-bottom: 0.15em; }
     .takeaways li .num {
       display: inline-block; width: 1.7em; height: 1.7em; line-height: 1.7em;
       background: #1a1a1a; color: #f5f0e6; text-align: center;
@@ -231,7 +231,7 @@ Welcome. Two hours, four segments, five domains, all twelve official sample ques
 
 Goal: by the end, every attendee can read a CCAR-F item, find the trigger in the stem, name the distractor pattern behind each wrong option, and pick the proportionate fix at the root cause.
 
-Everything here maps to the official Exam Guide v1.1 (November 2026). The twelve sample questions are reproduced from the public guide.
+Everything here maps to the official Exam Guide v1.2 (December 2026). The twelve sample questions are reproduced from the public guide.
 
 ---
 
@@ -275,19 +275,21 @@ Budget: ~10 min on the exam, ~18 min on D1, 2 min Q&A.
 
 | Item | Detail |
 |---|---|
-| Format | **60 items** · multiple-choice + multiple-response ("select N") |
+| Format | **60 items** · scenario-based multiple choice |
 | Structure | **4 scenarios** drawn at random from a bank of **6** |
 | Time | 120 min · **2 min per item** |
 | Pass | Scaled **720** on 100–1,000 · 720 ≠ 72% raw |
 | Delivery | **$125** · Pearson VUE, online or test center |
 | Validity | 12 months · free on-time renewal |
 
+.source-line[Exam Guide v1.2, Section 3]
+
 ???
-All from the official Exam Guide v1.1, Section 3. Exam code CCAR-F.
+All from the official Exam Guide v1.2, Section 3. Exam code CCAR-F.
 
 Retakes (program policies): 14 days, then 30, then 90. Max 4 attempts in 12 months. Each attempt pays the fee.
 
-Reschedule (guide v1.1): online OnVUE exams up to 1 hour before, test center exams up to 48 hours before. Name fixes happen once, in the Partner Academy exam profile.
+Reschedule (guide v1.2): online OnVUE exams up to 1 hour before, test center exams up to 48 hours before. Name fixes happen once, in the Partner Academy exam profile.
 
 Registration needs a Claude Partner Network company email.
 
@@ -305,7 +307,7 @@ The score report shows percent-correct by domain, but only the total scaled scor
 - Configures **Claude Code** for teams: CLAUDE.md, skills, MCP, plan mode
 - Designs **MCP** tools, **structured output**, and **context** strategies
 - Wires Claude into **CI/CD** and makes escalation and reliability calls
-- Recommended: **6+ months** building with Claude APIs, Agent SDK, Claude Code, and MCP
+- Typical candidate: **6+ months** building with Claude APIs, Agent SDK, Claude Code, and MCP
 
 ???
 Quote from Section 2 of the guide.
@@ -435,7 +437,7 @@ Every pattern comes from wrong options in the twelve official samples.
 - 1.7 Manage session state, resumption, and forking
 ]
 
-.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.1, Section 6]
+.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.2, Section 6]
 
 ???
 The largest domain. About 16 items.
@@ -493,6 +495,8 @@ Model-driven decisions (Claude picks the next tool from context) vs pre-configur
 ]
 
 **Subagents start with only what you pass them.** Use structured data so source URLs and page numbers survive.
+
+.source-line[Docs: newer Agent SDK releases name this tool `Agent`; the exam guide says `Task`. · code.claude.com/docs/en/agent-sdk/subagents]
 
 ???
 Task statements 1.2 and 1.3.
@@ -684,7 +688,7 @@ class: title, divider
 - 2.5 Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively
 ]
 
-.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.1, Section 6]
+.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.2, Section 6]
 
 ---
 
@@ -779,8 +783,47 @@ class: dense
 | `tool_choice: "any"` | Must call *a* tool |
 | `{"type": "tool", "name": "…"}` | Must call *this* tool (e.g., `extract_metadata` first) |
 
+.source-line[Docs: `tool_choice` "any" or a named tool returns a 400 on Fable 5.2, Opus 5.5, Sonnet 5.5 · the exam tests all three options · platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools]
+
 ???
-Task statement 2.3. Official sample 9 is the verify_fact case: 85% of verifications are simple fact-checks, so give synthesis a scoped tool for those and keep the coordinator path for the 15%.
+Task statement 2.3. Official sample 9 (next) is the verify_fact case.
+
+---
+
+class: question
+
+.q-label[Official sample 9 · Multi-Agent Research System · D2]
+
+.stem[During testing, the synthesis agent frequently needs to verify specific claims while combining findings. Currently it returns control to the coordinator, which invokes the web search agent, then re-invokes synthesis with results. This adds 2–3 round trips per task and increases latency by 40%. 85% of these verifications are simple fact-checks (dates, names, statistics); 15% require deeper investigation. What's the most effective approach to reduce overhead while maintaining system reliability?]
+
+.options[
+- **A.** Give the synthesis agent a scoped verify_fact tool for simple lookups, while complex verifications continue delegating to the web search agent through the coordinator.
+- **B.** Have the synthesis agent accumulate all verification needs and return them as a batch to the coordinator at the end of its pass.
+- **C.** Give the synthesis agent access to all web search tools so it can handle any verification need directly.
+- **D.** Have the web search agent proactively cache extra context around each source during initial research.
+]
+
+???
+Stem abridged. Trigger: "85% simple" + "maintaining reliability".
+
+---
+
+class: answer
+
+.q-label[Official sample 9 · Answer]
+
+.correct[A · Scoped verify_fact tool for the 85%]
+
+| Option | Pattern | Why it fails |
+|---|---|---|
+| B | Blocking batch | Later synthesis steps depend on earlier verified facts |
+| C | Over-provisioning | Breaks separation of concerns between agents |
+| D | Over-engineering | Speculative caching can't predict what needs checking |
+
+*Common case gets a scoped tool; the hard case keeps the existing path.*
+
+???
+Guide: least privilege, "only what it needs for the 85% common case."
 
 ---
 
@@ -828,7 +871,7 @@ Built-in tools (2.5): Grep searches file contents, Glob matches file paths (`**/
 - 3.6 Integrate Claude Code into CI/CD pipelines
 ]
 
-.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.1, Section 6]
+.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.2, Section 6]
 
 ---
 
@@ -855,6 +898,29 @@ Classic diagnosis: a new teammate doesn't get the instructions because they live
 Skill frontmatter: `context: fork`, `allowed-tools`, `argument-hint`. Personal variants go in `~/.claude/skills/` under a different name.
 
 Skills are on demand. CLAUDE.md is always loaded.
+
+---
+
+class: dense
+
+# Preference, prohibition, or must-run?
+
+| Requirement | Mechanism | Example |
+|---|---|---|
+| A preference | `CLAUDE.md` instruction · advisory | "Prefer small functions" |
+| A prohibition | Settings `deny` rule · **enforced** | Never edit `migrations/` → `Edit(/migrations/**)` |
+| Must run every time | Hook · **enforced** | Run the formatter after every edit → `PostToolUse` |
+
+**"Never" or "every time" in the stem → a settings rule or a hook,** not a CLAUDE.md line.
+
+.source-line[Exam Guide v1.2, Task 3.1]
+
+???
+Task statement 3.1, new in guide v1.2.
+
+CLAUDE.md shapes what Claude tries to do; it does not stop anything. Claude Code itself enforces permission rules in `.claude/settings.json` and hooks.
+
+The trap writes a prohibition or a must-run step into CLAUDE.md. Claude will usually follow it, but nothing guarantees it.
 
 ---
 
@@ -941,13 +1007,17 @@ claude -p "Review this PR for security issues" \
 
 - `-p` / `--print`: non-interactive. Without it, the job **hangs** waiting for input
 - `--output-format json` + `--json-schema` → findings you can post as inline PR comments
-- **CLAUDE.md** carries testing standards, fixtures, and review criteria into CI
+- `--max-turns` / `--max-budget-usd`: Claude Code itself stops a runaway run
+- **CLAUDE.md** carries standards into CI; **`REVIEW.md`** holds review-only rules
 - Review with an **independent instance**, not the session that wrote the code
-- On re-runs, pass prior findings and report only new or unaddressed issues
-- Pass existing tests so generation skips covered scenarios
+- Re-runs: pass prior findings and existing tests; report only new issues
 
 ???
-Task statement 3.6. Official sample 10: the job hangs; the answer is `-p`. The distractors (`CLAUDE_HEADLESS`, `--batch`) don't exist.
+Task statement 3.6. Caps, system-prompt flags, and REVIEW.md are new in guide v1.2.
+
+`--append-system-prompt` adds rules; `--system-prompt` replaces the default.
+
+Docs: both caps work in print mode (`-p`) only. `--max-budget-usd` checks a client-side cost estimate, so spend can pass the cap; leave headroom. Append is the usual CI choice; replacing the prompt drops Claude Code's built-in tool guidance. Official sample 10: the job hangs; the answer is `-p`. The distractors (`CLAUDE_HEADLESS`, `--batch`) don't exist.
 
 ---
 
@@ -1038,7 +1108,7 @@ class: title, divider
 - 4.6 Design multi-instance and multi-pass review architectures
 ]
 
-.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.1, Section 6]
+.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.2, Section 6]
 
 ---
 
@@ -1250,7 +1320,7 @@ Exam guide Section 8, Exercise 3.
 - 5.6 Preserve information provenance and handle uncertainty in multi-source synthesis
 ]
 
-.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.1, Section 6]
+.source-line[Task statements verbatim from the CCAR-F Exam Guide v1.2, Section 6]
 
 ---
 
@@ -1260,7 +1330,7 @@ class: dense
 
 | Risk | Fix |
 |---|---|
-| Summaries blur amounts, dates, promises | Persistent **"case facts" block** outside the summarized history |
+| Summaries blur amounts, dates, promises | **"Case facts" block** outside a **sliding window** of history |
 | 40+ fields per order lookup, 5 matter | **Trim tool output** to the relevant fields before it piles up |
 | Lost in the middle | Key findings **first**, details under explicit section headers |
 | Downstream agent has a small budget | Upstream returns **structured data**, not reasoning chains |
@@ -1269,6 +1339,8 @@ class: dense
 
 ???
 Task statements 5.1 and 5.4.
+
+Tool definitions cost context too: every tool schema sits in the prompt on each call.
 
 Lost in the middle: models reliably process the start and end of long inputs and may skip the middle.
 
@@ -1439,6 +1511,8 @@ class: demo
 ???
 Exam guide Section 8, Exercise 4. Also covers official sample 9 (verify_fact).
 
+Newer Agent SDK releases name the `Task` tool `Agent`; the exam guide still says `Task`.
+
 ---
 
 class: center, middle, cue
@@ -1483,7 +1557,7 @@ class: dense
 ???
 Time: 2 min per item. Item 20 at 40 min, item 40 at 80, item 60 at 120. Flag anything over 3 min.
 
-Read the last sentence first. Predict before reading options. Multiple-response: each option is its own true/false; assume all-or-nothing.
+Read the last sentence first. Predict before reading options.
 
 ---
 
@@ -1561,7 +1635,7 @@ class: title
 
 # Thank you. Questions?
 
-- [Official Exam Guide v1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf)
+- [Official Exam Guide v1.2 (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf)
 - [Official prep courses](https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses) · 7 free courses
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [Claude Code docs](https://code.claude.com/docs/en/overview)
 - [Course repo](https://github.com/EnkrateiaLucca/claude-architect-foundations-cert)

@@ -15,7 +15,7 @@ For each sample below, before you open the walkthrough:
 3. Label each wrong option with a distractor pattern: Prompt as policy, Over-engineering, Bigger model, Unreliable proxy, Invented feature, or Hide or kill the error. Some wrong options fit none of the six. Write "Wrong layer" or "Wrong target" for those.
 4. Name the task statement the item tests.
 
-Then open each walkthrough and compare. Read the full questions and the official explanations in the [Exam Guide PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf).
+Then open each walkthrough and compare. Read the full questions and the official explanations in the [Exam Guide PDF](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf).
 
 ## Customer Support Resolution Agent
 

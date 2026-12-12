@@ -46,6 +46,8 @@ Task statements: 4.1
 
 When detailed instructions still produce inconsistent output, few-shot examples are the most effective fix. Target them at the cases where the model is unsure, and show the reasoning.
 
+The guide names two such ambiguous cases: "tool selection for ambiguous requests, branch-level test coverage gaps". For the second, include an example where a test-generation or review pass flags an untested branch (say, the `else` path of an error check) inside a function that already has tests, so the model learns to report missing branches, not just untested functions.
+
 | Goal | What the examples show |
 |---|---|
 | Consistent format | The exact output shape: location, issue, severity, suggested fix |

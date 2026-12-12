@@ -68,7 +68,6 @@ def build_markdown(qs):
         "",
         "- **Timed run:** 60 questions in 120 minutes (2 minutes each, the real exam's pace). Open an answer only after you commit.",
         "- **Interactive:** open `quiz.html` (or the Practice tab of `../study-guide.html`) for click-to-check practice with a score tracker and domain filter.",
-        "- **Multiple-response items** say \"Choose TWO\". Score them all-or-nothing.",
         "- **Review every miss.** Write down which distractor pattern caught you (Lesson 06).",
         "",
         "| Domain | Weight | Questions |",
@@ -178,7 +177,7 @@ def build_quiz(qs):
 
 def build_anki():
     rows = list(csv.DictReader((ROOT / "anki" / "flashcards.csv").open()))
-    assert len(rows) == 60, f"expected 60 flashcards, got {len(rows)}"
+    assert len(rows) == 63, f"expected 63 flashcards, got {len(rows)}"
     assert all(r["domain"] in DOMAINS for r in rows), "flashcard domain must be D1..D5"
     model = genanki.Model(
         1607392321,

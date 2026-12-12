@@ -1,6 +1,6 @@
 # The CCAR-F Exam and Its Blueprint
 
-The Claude Certified Architect – Foundations (CCAR-F) exam tests whether you can make sound tradeoff decisions when you build production solutions with Claude. The official Exam Guide v1.1 (effective November 2026) is the authoritative reference. It defines five weighted domains, 30 task statements, six scenarios, and twelve sample questions. Every lesson, question, and exercise in this course maps back to that guide.
+The Claude Certified Architect – Foundations (CCAR-F) exam tests whether you can make sound tradeoff decisions when you build production solutions with Claude. The official Exam Guide v1.2 (effective December 2026) is the authoritative reference. It defines five weighted domains, 30 task statements, six scenarios, and twelve sample questions. Every lesson, question, and exercise in this course maps back to that guide.
 
 ## What the credential validates
 
@@ -40,7 +40,7 @@ The typical candidate has 6+ months of practical experience with the Claude APIs
 | Item | Detail |
 |---|---|
 | Exam code | CCAR-F |
-| Items | 60, multiple-choice and multiple-response. Each item states how many responses to select |
+| Items | 60 scenario-based multiple-choice items |
 | Structure | 4 scenarios drawn at random from a bank of 6 |
 | Time | 120 minutes, about 2 minutes per item |
 | Passing score | Scaled 720 on a 100–1,000 scale. A scaled 720 is not the same as 72% raw |
@@ -48,8 +48,6 @@ The typical candidate has 6+ months of practical experience with the Claude APIs
 | Delivery | Proctored by Pearson VUE, online or at a test center |
 | Validity | 12 months. On-time renewal is free |
 | Result | Pass/fail with scaled score, plus percent-correct by domain |
-
-Treat multiple-response items as all-or-nothing. Judge each option as its own true/false statement.
 
 ## The blueprint
 
@@ -145,9 +143,10 @@ The scenario text sets the facts that every question in its set relies on. Read 
 | Plan mode vs direct execution, iterative refinement | OAuth, API key rotation |
 | `tool_use` structured output, `tool_choice`, nullable fields | Cloud provider configuration (AWS, GCP, Azure) |
 | Few-shot prompting, Message Batches API | Benchmarking and model comparison metrics |
-| Context trimming, fact extraction, position-aware ordering | Prompt caching details beyond knowing it exists |
+| Context trimming, fact extraction, position-aware ordering, sliding windows, tool definition size | Prompt caching details beyond knowing it exists |
 | Human review: calibration, stratified sampling, segmentation | Token counting and tokenization |
 | Provenance: claim-source mappings, dates, conflicts, coverage gaps | Language/framework details beyond tool and schema config |
+| Claude Code enforcement and CI/CD controls: settings permissions, hooks, turn and spend limits, system prompt flags, `REVIEW.md` | |
 
 Use the right column to prune study time. A practice question that hinges on vector database internals or cache breakpoints is not a CCAR-F question.
 

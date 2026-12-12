@@ -1,2 +1,7 @@
 .DS_Store
+.env
 2026-*-local-command-*.txt
+
+# Course process artifacts (not student-facing content)
+Plans/
+walkthrough.md

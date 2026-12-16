@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F Exam Prep · Claude Certified Architect – Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F6F6; --surface:#FFFFFF; --surface-2:#E8EEED; --ink:#14201E; --ink-2:#3B4946; --muted:#5E6C68; --line:#D3DCDA;
+  --accent:#0B6B66; --accent-soft:#DDEFEC; --on-accent:#FFFFFF;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Public Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  color-scheme:dark;
+  --bg:#0E1514; --surface:#151F1E; --surface-2:#1E2A28; --ink:#E4ECEA; --ink-2:#BCC8C5; --muted:#8E9D99; --line:#2A3735;
+  --accent:#57C2B8; --accent-soft:#173533; --on-accent:#06201E;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:30px;font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+code{font:500 .86em var(--f-mono);background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.eyebrow{font:500 12px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.muted{color:var(--muted)}
+section{padding-block:56px;border-top:1px solid var(--line);display:grid;gap:24px}
+.head{display:grid;gap:8px;max-width:68ch}
+.head p{color:var(--ink-2)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto;scrollbar-width:none}
+nav b{font:700 15px var(--f-display);margin-right:auto;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;font:600 14px var(--f-body);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:72px 48px;display:grid;gap:20px}
+.hero h1{font-size:clamp(36px,6vw,62px);font-weight:700;letter-spacing:-.02em;max-width:16ch}
+.hero .lead{max-width:60ch;color:var(--ink-2);font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font:600 15px var(--f-body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 0;padding:0}
+.facts div{background:var(--surface);padding:16px 18px;display:grid;gap:2px}
+.facts dt{font:500 11px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.facts dd{margin:0;font:700 26px/1.2 var(--f-display);font-variant-numeric:tabular-nums}
+.facts small{display:block;font:400 13px/1.35 var(--f-body);color:var(--muted)}
+@media (max-width:820px){.facts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+/* blueprint bars */
+.domains{display:grid;gap:10px}
+.dom{display:grid;grid-template-columns:52px 1fr 64px;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.dom .id{font:700 18px var(--f-display);color:var(--accent)}
+.dom .name{display:grid;gap:6px}
+.dom .name span{font-weight:600}
+.dom .name small{color:var(--muted);font-size:14px}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.dom .pct{font:700 22px var(--f-display);text-align:right;font-variant-numeric:tabular-nums}
+details.ts{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+details.ts summary{cursor:pointer;font-weight:600}
+details.ts ol{columns:2 320px;column-gap:32px;margin:14px 0 0;padding-left:0;list-style:none;font-size:15px;color:var(--ink-2)}
+details.ts li{break-inside:avoid;margin-bottom:6px}
+details.ts li b{font:500 13px var(--f-mono);color:var(--accent);margin-right:6px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card p{color:var(--ink-2);font-size:15px}
+.card .tag{font:500 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:5px 8px;border-radius:6px;justify-self:start}
+.card .num{font:700 28px var(--f-display);color:var(--accent)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--surface-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.takeaways{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.takeaways li{counter-increment:t;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 58px;position:relative;color:var(--ink-2)}
+.takeaways li::before{content:counter(t);position:absolute;left:18px;top:12px;font:700 22px var(--f-display);color:var(--accent)}
+.takeaways b{color:var(--ink)}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer{padding-block:40px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>CCAR-F Prep</b>
+  <a href="#exam">Exam</a>
+  <a href="#blueprint">Blueprint</a>
+  <a href="#scenarios">Scenarios</a>
+  <a href="#materials">Materials</a>
+  <a href="#plan">Study plan</a>
+  <a href="#links">Links</a>
+</div></nav>
+
+<header class="wrap hero" id="exam">
+  <span class="eyebrow">O'Reilly Live Training · Exam Guide v1.2 · December 2026</span>
+  <h1>Claude Certified Architect – Foundations</h1>
+  <p class="lead">Everything you need to prepare for CCAR-F in one place. The exam tests whether you can make informed tradeoff decisions across Claude Code, the Agent SDK, the Claude API, and MCP. Recall of definitions alone will not pass.</p>
+  <div class="cta">
+    <a class="btn primary" href="study-guide.html">Open the study guide →</a>
+    <a class="btn" href="questions/quiz.html">Take the 60-question quiz</a>
+    <a class="btn" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf">Official exam guide (PDF)</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Items</dt><dd>60<small>scenario-based MCQ</small></dd></div>
+    <div><dt>Scenarios</dt><dd>4 of 6<small>drawn at random</small></dd></div>
+    <div><dt>Time</dt><dd>120 min<small>≈ 2 min per item</small></dd></div>
+    <div><dt>Pass</dt><dd>720<small>scaled, 100–1,000</small></dd></div>
+    <div><dt>Fee</dt><dd>$125<small>Pearson VUE, online or center</small></dd></div>
+    <div><dt>Valid</dt><dd>12 mo<small>free on-time renewal</small></dd></div>
+  </dl>
+  <p class="muted" style="font-size:14px">Registration currently requires a Claude Partner Network company email. Closed book. Target candidate: 6+ months of hands-on Claude experience.</p>
+</header>
+
+<main class="wrap">
+
+<section id="blueprint">
+  <div class="head">
+    <span class="eyebrow">The blueprint</span>
+    <h2>Five domains, 30 task statements</h2>
+    <p>D1 alone carries more than a quarter of the exam. D3 and D4 together carry 40%. Item counts are estimates from the weights.</p>
+  </div>
+  <div class="domains">
+    <div class="dom"><span class="id">D1</span><div class="name"><span>Agentic Architecture &amp; Orchestration</span><div class="bar"><i style="width:100%"></i></div><small>≈16 items · tasks 1.1–1.7</small></div><span class="pct">27%</span></div>
+    <div class="dom"><span class="id">D2</span><div class="name"><span>Tool Design &amp; MCP Integration</span><div class="bar"><i style="width:66.7%"></i></div><small>≈11 items · tasks 2.1–2.5</small></div><span class="pct">18%</span></div>
+    <div class="dom"><span class="id">D3</span><div class="name"><span>Claude Code Configuration &amp; Workflows</span><div class="bar"><i style="width:74.1%"></i></div><small>≈12 items · tasks 3.1–3.6</small></div><span class="pct">20%</span></div>
+    <div class="dom"><span class="id">D4</span><div class="name"><span>Prompt Engineering &amp; Structured Output</span><div class="bar"><i style="width:74.1%"></i></div><small>≈12 items · tasks 4.1–4.6</small></div><span class="pct">20%</span></div>
+    <div class="dom"><span class="id">D5</span><div class="name"><span>Context Management &amp; Reliability</span><div class="bar"><i style="width:55.6%"></i></div><small>≈9 items · tasks 5.1–5.6</small></div><span class="pct">15%</span></div>
+  </div>
+  <details class="ts">
+    <summary>All 30 task statements</summary>
+    <ol>
+      <li><b>1.1</b>Design and implement agentic loops for autonomous task execution</li>
+      <li><b>1.2</b>Orchestrate multi-agent systems with coordinator-subagent patterns</li>
+      <li><b>1.3</b>Configure subagent invocation, context passing, and spawning</li>
+      <li><b>1.4</b>Implement multi-step workflows with enforcement and handoff patterns</li>
+      <li><b>1.5</b>Apply Agent SDK hooks for tool call interception and data normalization</li>
+      <li><b>1.6</b>Design task decomposition strategies for complex workflows</li>
+      <li><b>1.7</b>Manage session state, resumption, and forking</li>
+      <li><b>2.1</b>Design effective tool interfaces with clear descriptions and boundaries</li>
+      <li><b>2.2</b>Implement structured error responses for MCP tools</li>
+      <li><b>2.3</b>Distribute tools appropriately across agents and configure tool choice</li>
+      <li><b>2.4</b>Integrate MCP servers into Claude Code and agent workflows</li>
+      <li><b>2.5</b>Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively</li>
+      <li><b>3.1</b>Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization</li>
+      <li><b>3.2</b>Create and configure custom slash commands and skills</li>
+      <li><b>3.3</b>Apply path-specific rules for conditional convention loading</li>
+      <li><b>3.4</b>Determine when to use plan mode vs direct execution</li>
+      <li><b>3.5</b>Apply iterative refinement techniques for progressive improvement</li>
+      <li><b>3.6</b>Integrate Claude Code into CI/CD pipelines</li>
+      <li><b>4.1</b>Design prompts with explicit criteria to improve precision and reduce false positives</li>
+      <li><b>4.2</b>Apply few-shot prompting to improve output consistency and quality</li>
+      <li><b>4.3</b>Enforce structured output using tool use and JSON schemas</li>
+      <li><b>4.4</b>Implement validation, retry, and feedback loops for extraction quality</li>
+      <li><b>4.5</b>Design efficient batch processing strategies</li>
+      <li><b>4.6</b>Design multi-instance and multi-pass review architectures</li>
+      <li><b>5.1</b>Manage conversation context to preserve critical information across long interactions</li>
+      <li><b>5.2</b>Design effective escalation and ambiguity resolution patterns</li>
+      <li><b>5.3</b>Implement error propagation strategies across multi-agent systems</li>
+      <li><b>5.4</b>Manage context effectively in large codebase exploration</li>
+      <li><b>5.5</b>Design human review workflows and confidence calibration</li>
+      <li><b>5.6</b>Preserve information provenance and handle uncertainty in multi-source synthesis</li>
+    </ol>
+  </details>
+</section>
+
+<section id="scenarios">
+  <div class="head">
+    <span class="eyebrow">The six scenarios</span>
+    <h2>Your exam shows four. Prepare for all six.</h2>
+    <p>Each scenario sets the facts every question in its set relies on. Note the tool names, the target metric, and the constraint.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Customer Support Resolution Agent</h3><p>Agent SDK agent with <code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code>, <code>escalate_to_human</code>. Target 80%+ first-contact resolution.</p><span class="tag">D1 · D2 · D5</span></div>
+    <div class="card"><span class="num">2</span><h3>Code Generation with Claude Code</h3><p>Custom slash commands, CLAUDE.md, plan mode vs direct execution for generation, refactoring, and docs.</p><span class="tag">D3 · D5</span></div>
+    <div class="card"><span class="num">3</span><h3>Multi-Agent Research System</h3><p>Coordinator delegates to search, analysis, synthesis, and report subagents. Produces cited reports.</p><span class="tag">D1 · D2 · D5</span></div>
+    <div class="card"><span class="num">4</span><h3>Developer Productivity with Claude</h3><p>Agent SDK tool explores codebases and legacy systems with built-in tools plus MCP servers.</p><span class="tag">D2 · D3 · D1</span></div>
+    <div class="card"><span class="num">5</span><h3>Claude Code for Continuous Integration</h3><p>Automated review, test generation, PR feedback. Prompts must be actionable and minimize false positives.</p><span class="tag">D3 · D4</span></div>
+    <div class="card"><span class="num">6</span><h3>Structured Data Extraction</h3><p>Extract from unstructured documents, validate with JSON schemas, handle edge cases, feed downstream systems.</p><span class="tag">D4 · D5</span></div>
+  </div>
+</section>
+
+<section id="materials">
+  <div class="head">
+    <span class="eyebrow">Course materials</span>
+    <h2>Study, practice, review</h2>
+    <p>Every lesson, question, flashcard, and exercise maps to the exam guide's five domains and 30 task statements.</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="study-guide.html"><span class="tag">Start here</span><h3>Study guide</h3><p>The whole course on one page: overview, five domain lessons, 60 practice questions, exercises, and the study plan.</p></a>
+    <a class="card" href="exam-guide.html"><span class="tag">Interactive</span><h3>Exam guide companion</h3><p>Self-assess all 30 task statements, walk the six scenarios and the 12 official sample questions.</p></a>
+    <a class="card" href="questions/quiz.html"><span class="tag">60 questions</span><h3>Practice quiz</h3><p>Click-to-check quiz weighted by domain, with a score tracker and domain filter.</p></a>
+    <a class="card" href="presentation/claude-architect-foundations-exam-prep.html"><span class="tag">Slides</span><h3>Live slide deck</h3><p>The session deck. Press <code>P</code> for presenter notes. <span class="muted">Also as PDF.</span></p></a>
+    <a class="card" href="cheatsheet/ccar-f-cheatsheet.pdf"><span class="tag">5 pages</span><h3>Printable cheatsheet</h3><p>The whole course compressed for last-week review.</p></a>
+    <a class="card" href="anki/ccar-f-flashcards.apkg"><span class="tag">63 cards</span><h3>Anki flashcards</h3><p>Tagged by domain. Import with File → Import. <span class="muted">CSV also included.</span></p></a>
+  </div>
+
+  <div class="two">
+    <div style="display:grid;gap:12px">
+      <h3>Lessons</h3>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>#</th><th>Topic</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>00</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/00-exam-blueprint.md">Exam blueprint, scenarios, scope, policies</a></td><td></td></tr>
+          <tr><td>01</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/01-agentic-architecture-and-orchestration.md">Agentic Architecture &amp; Orchestration</a></td><td>27%</td></tr>
+          <tr><td>02</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/02-tool-design-and-mcp-integration.md">Tool Design &amp; MCP Integration</a></td><td>18%</td></tr>
+          <tr><td>03</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/03-claude-code-configuration-and-workflows.md">Claude Code Configuration &amp; Workflows</a></td><td>20%</td></tr>
+          <tr><td>04</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/04-prompt-engineering-and-structured-output.md">Prompt Engineering &amp; Structured Output</a></td><td>20%</td></tr>
+          <tr><td>05</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/05-context-management-and-reliability.md">Context Management &amp; Reliability</a></td><td>15%</td></tr>
+          <tr><td>06</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/lessons/06-exam-strategy-and-study-plan.md">Exam strategy and study plan</a></td><td></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <h3>Hands-on exercises</h3>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>#</th><th>Exercise</th><th>Domains</th></tr></thead>
+        <tbody>
+          <tr><td>00</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/exercises/00-official-samples.md">Walk the 12 official sample questions</a></td><td>All</td></tr>
+          <tr><td>01</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/exercises/01-multi-tool-agent.md">Multi-tool agent with escalation logic</a></td><td>D1 D2 D5</td></tr>
+          <tr><td>02</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/exercises/02-team-claude-code-config.md">Claude Code config for a team workflow</a></td><td>D3 D2</td></tr>
+          <tr><td>03</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/exercises/03-extraction-pipeline.md">Structured data extraction pipeline</a></td><td>D4 D5</td></tr>
+          <tr><td>04</td><td><a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/exercises/04-multi-agent-research-pipeline.md">Multi-agent research pipeline</a></td><td>D1 D2 D5</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:14px">Run the scripts offline with <code>uv run exercises/scripts/support_agent.py --selftest</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="head">
+    <span class="eyebrow">How to prepare</span>
+    <h2>Three weeks, weighted by the blueprint</h2>
+    <p>Spend time where the points are. Building the four prep exercises is the highest-value preparation.</p>
+  </div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Week</th><th>Domains</th><th>Do</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>D1 · D2 (45%)</td><td>Prep exercises 1 + 4 · API + MCP courses · samples 1–3, 7–9</td></tr>
+      <tr><td>2</td><td>D3 · D4 (40%)</td><td>Prep exercises 2 + 3 · Claude Code course · samples 4–6, 10–12</td></tr>
+      <tr><td>3</td><td>D5 + review (15%)</td><td>Re-read all 30 task statements · redo all 12 samples timed · take the 60-question bank timed</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div style="display:grid;gap:12px">
+      <h3>If you remember seven things</h3>
+      <ol class="takeaways">
+        <li><b>Loop on <code>stop_reason</code>.</b> <code>"tool_use"</code> continues, <code>"end_turn"</code> stops. Never parse text.</li>
+        <li><b>Subagents know only what you pass them.</b> Paste findings in. Fan out in one response.</li>
+        <li><b>Hard rules go in hooks, not prompts.</b> Judgment calls go in criteria + examples.</li>
+        <li><b>The description is the router.</b> Fewer, sharper tools. Structured, categorized errors.</li>
+        <li><b>Put config at the right layer.</b> Project vs user. Rules by glob. <code>-p</code> in CI.</li>
+        <li><b>Schema-valid isn't correct.</b> Nullable fields, targeted retries, batch what can wait.</li>
+        <li><b>Keep facts, sources, and errors explicit.</b> Case facts, provenance, coverage gaps, human routing.</li>
+      </ol>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <h3>Read the cue, not the options</h3>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Cue in the stem</th><th>Points to</th></tr></thead>
+        <tbody>
+          <tr><td>"financial", "must always"</td><td>Hook or prerequisite gate</td></tr>
+          <tr><td>"similar tools", "minimal descriptions"</td><td>Rewrite or split tool descriptions</td></tr>
+          <tr><td>"every developer who clones"</td><td><code>.claude/commands/</code>, project CLAUDE.md</td></tr>
+          <tr><td>"regardless of location"</td><td><code>.claude/rules/</code> with globs</td></tr>
+          <tr><td>"dozens of files"</td><td>Plan mode</td></tr>
+          <tr><td>"hangs", "waiting for input"</td><td><code>-p</code></td></tr>
+          <tr><td>"overnight", "not blocking"</td><td>Message Batches API</td></tr>
+          <tr><td>"absent from the source"</td><td>Nullable field, not a retry</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:14px">The right answer is the proportionate fix at the root cause. Distrust options that add infrastructure, a bigger model, or a prompt "mandate" before the cheap fix.</p>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="head">
+    <span class="eyebrow">Official resources</span>
+    <h2>Register and go deeper</h2>
+  </div>
+  <div class="two">
+    <ul class="links">
+      <li><a href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf">Exam Guide v1.2 (PDF)</a></li>
+      <li><a href="https://anthropic-partners.skilljar.com/page/partner-certifications">Partner Academy: earn your Claude certification</a></li>
+      <li><a href="https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses">Free Foundations prep courses</a> <span class="muted">· prioritize API, MCP, Claude Code in Action</span></li>
+      <li><a href="https://anthropic-partners.skilljar.com/page/faq-certifications">Certification FAQ</a> · <a href="https://anthropic-partners.skilljar.com/page/policies-certifications">Policies</a></li>
+      <li><a href="https://platform.claude.com/docs/en/agent-sdk/overview">Agent SDK docs</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use</a> · <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a></li>
+    </ul>
+    <ul class="links muted" style="font-size:15px">
+      <li><b style="color:var(--ink)">Retakes:</b> wait 14, 30, then 90 days. Up to 4 attempts per 12 months.</li>
+      <li><b style="color:var(--ink)">Rescheduling:</b> online up to 1 hour before; test center up to 48 hours before.</li>
+      <li><b style="color:var(--ink)">Out of scope:</b> fine-tuning, embeddings, computer use, streaming, pricing, tokenization, cloud provider config.</li>
+      <li><b style="color:var(--ink)">Exam guide vs docs:</b> the exam tests the guide. See <a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/research/02-anthropic-docs-and-courses.md">where the docs differ</a>.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  Course materials for the O'Reilly live training <i>Claude Certified Architect – Foundations Exam Prep</i>. Unofficial study materials; exam facts follow Exam Guide v1.2 (December 2026). Source: <a href="https://github.com/EnkrateiaLucca/claude-architect-foundations-cert">GitHub repo</a>.
+</div></footer>
+
+</body>
+</html>
